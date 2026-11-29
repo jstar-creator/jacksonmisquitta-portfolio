@@ -33,7 +33,7 @@ Never put a Supabase secret/service-role key in the browser.
 
 ## Admin
 
-Visit `/admin`. Sign in with the Supabase user added to `admin_users`. The CMS supports project CRUD, status, categories, publishing, featured ordering, media uploads and site settings. Work-journal and brand tables are available through the November 29 migrations; the corresponding admin publishing interface is still being built.
+Visit `/admin`. Sign in with the Supabase user added to `admin_users`. The CMS supports project CRUD, Reel import and publishing, IN/OUT trim points, brand logo discovery and publishing, media uploads and site settings. Reel import and logo discovery call the separately deployed media worker.
 
 ## About image
 
@@ -56,10 +56,15 @@ Creative-tool projects are categorized as **Plugins** in the portfolio. The old 
 
 ## Work journal and brands
 
-The migrations `20261129000100_plugins_and_profile_copy.sql` and `20261129000200_work_journal_and_brands.sql` rename the old category and create private-admin/public-published data tables for work posts and brand credits. Work-post rows include video URL, poster URL and clip in/out points. Instagram URL ingestion, video downloading/transcoding, automatic logo discovery and the public/admin interfaces are separate implementation steps; these migrations alone do not provide those workflows.
+The migrations `20261129000100_plugins_and_profile_copy.sql` and `20261129000200_work_journal_and_brands.sql` rename the old category and create private-admin/public-published data tables for work posts and brand credits. Work-post rows include video URL, poster URL and clip in/out points. The `/reels` page and homepage Reel strip display published vertical videos with muted inline autoplay, looping and clip IN/OUT points. The `/admin` area includes Reel import, trim and publishing controls plus a Brands tab for website logo discovery and selection.
 
 ## Software downloads
 
 Project pages can publish a direct download URL or a file uploaded from the admin editor. Supported release assets include ZIP archives, Adobe scripts/packages, installers, PDFs and data files. The public download action appears only when a project has a `download_url`. The `portfolio-media` bucket is public for downloads and previews, while uploads and mutations remain admin-only. The current per-file storage limit is 50 MB.
 
 For an existing Supabase project, apply `supabase/migrations/20261127000300_downloadable_project_assets.sql` before adding downloadable files. Fresh installations get the same fields and storage MIME types from `supabase/schema.sql`.
+
+
+## Reel media worker deployment
+
+The `media-worker/` directory contains a Dockerized Node service using yt-dlp and FFmpeg. Deploy it as a Docker web service (for example, Render) with `media-worker` as its root directory and `Dockerfile` as the build file. Set the variables from `media-worker/.env.example`; keep the Supabase service-role key only in the worker environment. Set `VITE_MEDIA_WORKER_URL` in Cloudflare Pages to the worker's HTTPS origin and redeploy the frontend. The worker checks the signed-in Supabase user against `admin_users`, validates the optimized MP4 before upload, and removes temporary files after the job. Instagram may reject private or login-gated posts; import only content you own or are authorized to use.
