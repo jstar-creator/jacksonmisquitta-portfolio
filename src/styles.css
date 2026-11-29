@@ -567,3 +567,20 @@ img,video,iframe{max-width:100%}
   .lastdraft-orbit.orbit-b{width:48vw;right:-4%;top:27%}
 }
 @media(prefers-reduced-motion:reduce){.loading-line{animation:none}}
+
+/* Home About — second section, with a mobile-first editorial layout */
+.home-about{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(250px,.75fr);gap:7vw;align-items:center;padding-top:clamp(64px,9vw,132px);padding-bottom:clamp(64px,9vw,132px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.home-about-copy h2{font-size:clamp(42px,6vw,82px);line-height:.98;letter-spacing:-.075em;font-weight:600;margin:28px 0}
+.home-about-copy h2 em{color:var(--lime);font-style:normal}
+.home-about-copy>p{max-width:600px;color:#c4c5bc;font-size:clamp(15px,1.35vw,18px);line-height:1.8}
+.home-about-meta{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0}
+.home-about-meta span{border:1px solid var(--line);border-radius:99px;padding:9px 13px;color:var(--muted);font:9px var(--mono);letter-spacing:.1em}
+.home-about-side{min-height:300px;border:1px solid var(--line);padding:24px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.home-about-side>span,.home-about-side small{font:9px var(--mono);letter-spacing:.13em;color:var(--muted)}
+.home-about-side strong{font-size:clamp(48px,7vw,92px);line-height:.78;letter-spacing:-.09em;font-weight:700}
+.home-about-side strong i{font-style:normal;color:var(--lime)}
+.home-about-side strong span{color:var(--lime)}
+.about-skill-matrix .section-heading>p{max-width:390px;color:var(--muted);font-size:13px;line-height:1.8}
+.skill-matrix article>div{display:flex;flex-wrap:wrap;gap:8px}
+.skill-matrix article b{font-weight:500}
+@media(max-width:700px){.home-about{grid-template-columns:1fr;gap:28px;padding-top:58px;padding-bottom:58px}.home-about-copy h2{font-size:clamp(42px,12vw,64px);margin:22px 0}.home-about-side{min-height:230px;padding:18px}.home-about-side strong{font-size:clamp(54px,16vw,78px)}.home-about-meta{gap:7px;margin:20px 0}.home-about-meta span{font-size:8px;padding:8px 10px}}
