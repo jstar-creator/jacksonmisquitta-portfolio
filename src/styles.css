@@ -536,3 +536,34 @@ img,video,iframe{max-width:100%}
  .resume-bottom{flex-direction:column}
 }
 @media(max-width:390px){.software-metrics span{font-size:6px}.skill-matrix article b{font-size:10px}.archive-toolbar .archive-filters button{padding:9px 10px}}
+
+
+/* Focused refinement: first-load skeleton and quieter decorative geometry */
+.portfolio-loading{min-height:62vh;padding-top:clamp(70px,12vh,130px);padding-bottom:clamp(70px,12vh,130px)}
+.loading-line{height:clamp(30px,5vw,64px);background:linear-gradient(90deg,rgba(255,255,255,.045),rgba(255,255,255,.095),rgba(255,255,255,.045));background-size:220% 100%;animation:portfolio-shimmer 1.7s ease-in-out infinite;margin-top:20px;max-width:760px}
+.loading-line-wide{width:min(72%,760px)}
+.loading-line-short{width:min(48%,490px);height:18px;margin-top:14px}
+.loading-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(45px,7vw,82px);max-width:1040px}
+.loading-grid i{display:block;aspect-ratio:1.28;background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.025));border:1px solid var(--line)}
+.portfolio-loading>p{font-size:11px;color:var(--muted);margin-top:22px}
+.portfolio-refresh-note{padding:10px 5vw;background:#20251b;color:#cbd6b7;border-bottom:1px solid rgba(200,241,105,.18);font:10px var(--mono);letter-spacing:.03em}
+@keyframes portfolio-shimmer{0%{background-position:100% 0}100%{background-position:-120% 0}}
+
+/* Keep the artwork expressive without oversized rings competing with content */
+.software-hero-mark:after{width:46%;right:-8%;top:18%;box-shadow:0 0 0 14px rgba(20,29,15,.055)}
+.about-monogram:after{inset:24%;box-shadow:0 0 0 14px rgba(20,29,15,.045)}
+.lastdraft-orbit.orbit-a{width:min(40vw,480px);right:5%;top:18%}
+.lastdraft-orbit.orbit-b{width:min(29vw,350px);right:12%;top:29%}
+.lastdraft-teaser-art:before{width:62%;left:19%;top:19%}
+.lastdraft-teaser-art:after{width:38%;left:31%;top:31%}
+.art-orbit{width:54%;left:23%;top:23%}
+.orbit-two{width:34%;left:33%;top:33%}
+@media(max-width:760px){
+  .loading-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .loading-grid i:last-child{display:none}
+  .loading-line-wide{width:88%}
+  .loading-line-short{width:62%}
+  .lastdraft-orbit.orbit-a{width:68vw;right:-16%;top:15%}
+  .lastdraft-orbit.orbit-b{width:48vw;right:-4%;top:27%}
+}
+@media(prefers-reduced-motion:reduce){.loading-line{animation:none}}
