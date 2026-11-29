@@ -1,6 +1,6 @@
 # Jackson Misquitta — Portfolio
 
-A cinematic, responsive portfolio for video editing, motion graphics and creative software experiments. Built with React, Vite and Supabase.
+A cinematic, responsive portfolio for video editing, motion graphics, plugins and AI-assisted creative experiments. Built with React, Vite and Supabase.
 
 ## Cloudflare Pages
 
@@ -33,7 +33,7 @@ Never put a Supabase secret/service-role key in the browser.
 
 ## Admin
 
-Visit `/admin`. Sign in with the Supabase user added to `admin_users`. The CMS supports project CRUD, status, categories, publishing, featured ordering, media uploads and site settings.
+Visit `/admin`. Sign in with the Supabase user added to `admin_users`. The CMS supports project CRUD, status, categories, publishing, featured ordering, media uploads and site settings. Work-journal and brand tables are available through the November 29 migrations; the corresponding admin publishing interface is still being built.
 
 ## About image
 
@@ -49,6 +49,14 @@ The content seed includes the existing creative-work and software-project entrie
 
 The portfolio keeps its own visual design and navigation. The added capabilities are limited to searchable project discovery and richer project pages/editor fields; no JackHacks homepage, layout or component system is copied.
 
+
+## Plugins and portfolio categories
+
+Creative-tool projects are categorized as **Plugins** in the portfolio. The old `/software` URL redirects to `/plugins` for existing links.
+
+## Work journal and brands
+
+The migrations `20261129000100_plugins_and_profile_copy.sql` and `20261129000200_work_journal_and_brands.sql` rename the old category and create private-admin/public-published data tables for work posts and brand credits. Work-post rows include video URL, poster URL and clip in/out points. Instagram URL ingestion, video downloading/transcoding, automatic logo discovery and the public/admin interfaces are separate implementation steps; these migrations alone do not provide those workflows.
 
 ## Software downloads
 
