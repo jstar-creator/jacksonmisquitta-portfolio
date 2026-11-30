@@ -704,14 +704,7 @@ img,video,iframe{max-width:100%}
   font-weight:400;
   letter-spacing:-.085em;
 }
-.hero-title-wrap:after{
-  content:"CUT  /  MOVE  /  MAKE";
-  display:block;
-  margin-top:34px;
-  color:#777b6d;
-  font:9px var(--mono);
-  letter-spacing:.2em;
-}
+
 .hero-art-panel{
   width:100%;
   height:clamp(360px,40vw,570px);
