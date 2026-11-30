@@ -830,3 +830,28 @@ img,video,iframe{max-width:100%}
  .hero-links a{justify-content:space-between}
  .hero-art-panel{width:100%}
 }
+
+
+/* Name-led hero: remove the oversized concept artwork and lead with the person */
+.home-hero-name{padding-top:clamp(46px,8vh,100px);display:flex;flex-direction:column;justify-content:center}
+.home-hero-name .hero-topline{font-size:9px;color:#a7aa9b}
+.hero-name-block{width:100%;max-width:1500px;margin:clamp(42px,8vh,100px) auto clamp(35px,6vh,72px)}
+.hero-name-block .hero-overline{margin:0 0 22px;font:10px var(--mono);letter-spacing:.2em;color:var(--lime)}
+.hero-name-title{font-size:clamp(88px,15vw,220px)!important;line-height:.78!important;letter-spacing:-.105em!important;font-weight:650!important;margin:0!important;max-width:100%!important}
+.hero-name-title em{display:inline-block;margin-top:.12em;font-family:Georgia,serif;font-style:italic;color:var(--lime);font-weight:400;letter-spacing:-.09em}
+.hero-name-rule{display:flex;justify-content:space-between;gap:20px;border-top:1px solid rgba(255,255,255,.16);padding-top:14px;margin-top:clamp(35px,6vh,70px);font:9px var(--mono);letter-spacing:.13em;color:var(--muted)}
+.home-hero-name .hero-bottomline{padding-top:22px}
+.home-hero-name .hero-bottomline>p{max-width:590px}
+@media(max-width:760px){
+ .home-hero-name{padding-top:38px;min-height:0}
+ .home-hero-name .hero-topline{display:flex;flex-direction:column;align-items:flex-start;gap:7px;font-size:8px}
+ .hero-name-block{margin:clamp(62px,10vh,90px) auto 42px}
+ .hero-name-block .hero-overline{font-size:9px;margin-bottom:20px}
+ .hero-name-title{font-size:clamp(66px,15.5vw,112px)!important;line-height:.83!important;letter-spacing:-.095em!important}
+ .hero-name-rule{font-size:7px;letter-spacing:.08em;margin-top:38px}
+ .home-hero-name .hero-bottomline{padding-top:18px}
+}
+@media(max-width:390px){
+ .hero-name-title{font-size:clamp(59px,15vw,72px)!important}
+ .hero-name-rule{gap:10px;flex-direction:column}
+}
