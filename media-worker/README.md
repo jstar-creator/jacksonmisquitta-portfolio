@@ -11,7 +11,9 @@ Set `VITE_MEDIA_WORKER_URL` in Cloudflare Pages to the worker's HTTPS origin and
 ## What it does
 
 - Verifies the Supabase access token and checks `public.admin_users` before either endpoint runs.
-- Imports public Instagram Reel/post URLs with yt-dlp.
+- Imports public video/post URLs from Instagram, TikTok, Facebook, YouTube, X, Vimeo and other sites supported by yt-dlp.
+- Uses yt-dlp's Node.js JavaScript runtime and EJS remote components for extractors that require them.
+- Exposes `POST /api/media/ingest`; the former Instagram endpoint remains as a backwards-compatible alias.
 - Uses FFprobe to validate the source, then FFmpeg H.264 CRF 18 + AAC + faststart to create a web-ready MP4 while retaining source dimensions.
 - Uploads the optimized MP4 and a poster frame to the existing `portfolio-media` bucket.
 - Deletes temporary source and output files after processing. The source is not deleted until the optimized video has passed validation and uploaded successfully.
@@ -20,4 +22,4 @@ Set `VITE_MEDIA_WORKER_URL` in Cloudflare Pages to the worker's HTTPS origin and
 
 ## Limitations
 
-Instagram can block or require authentication for downloads; private/login-gated posts may fail. Import only content you own or are authorized to use. CRF 18 is a high-quality lossy encode, not mathematically lossless. The worker uses ephemeral temporary storage and removes it after each job. For larger production workloads, add job queueing, rate limits, request authentication monitoring and persistent job records.
+Platform support depends on yt-dlp extractors and can change. Instagram and other platforms may block cloud IPs, require authentication, enforce regional limits or change their extraction flow. Private/login-gated posts may fail. Do not upload account passwords or session cookies to this service. Import only content you own or are authorized to use. CRF 18 is a high-quality lossy encode, not mathematically lossless. The worker uses ephemeral temporary storage and removes it after each job. For larger production workloads, add job queueing, rate limits, request authentication monitoring and persistent job records.
