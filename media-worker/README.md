@@ -11,8 +11,8 @@ Set `VITE_MEDIA_WORKER_URL` in Cloudflare Pages to the worker's HTTPS origin and
 ## What it does
 
 - Verifies the Supabase access token and checks `public.admin_users` before either endpoint runs.
-- Imports public video/post URLs from Instagram, TikTok, Facebook, YouTube, X, Vimeo and other sites supported by yt-dlp.
-- Uses yt-dlp's Node.js JavaScript runtime and EJS remote components for extractors that require them.
+- Imports public Instagram Reels/videos with the specialist `parth-dl` Python package (pinned to 1.2.1).
+- Imports TikTok, Facebook, YouTube, X, Vimeo and other supported sites with yt-dlp and its Node.js/EJS extractor support.
 - Exposes `POST /api/media/ingest`; the former Instagram endpoint remains as a backwards-compatible alias.
 - Uses FFprobe to validate the source, then FFmpeg H.264 CRF 18 + AAC + faststart to create a web-ready MP4 while retaining source dimensions.
 - Uploads the optimized MP4 and a poster frame to the existing `portfolio-media` bucket.
@@ -22,4 +22,4 @@ Set `VITE_MEDIA_WORKER_URL` in Cloudflare Pages to the worker's HTTPS origin and
 
 ## Limitations
 
-Platform support depends on yt-dlp extractors and can change. Instagram and other platforms may block cloud IPs, require authentication, enforce regional limits or change their extraction flow. Private/login-gated posts may fail. Do not upload account passwords or session cookies to this service. Import only content you own or are authorized to use. CRF 18 is a high-quality lossy encode, not mathematically lossless. The worker uses ephemeral temporary storage and removes it after each job. For larger production workloads, add job queueing, rate limits, request authentication monitoring and persistent job records.
+Platform support depends on each extractor and can change. Instagram can still rate-limit anonymous cloud requests; `parth-dl` uses public logged-out extraction only and does not bypass login walls or access controls. Other platforms may also block cloud IPs, require authentication or enforce regional limits. Private/login-gated posts may fail. Do not upload account passwords or session cookies to this service. Import only content you own or are authorized to use. CRF 18 is a high-quality lossy encode, not mathematically lossless. The worker uses ephemeral temporary storage and removes it after each job. For larger production workloads, add job queueing, rate limits, request authentication monitoring and persistent job records.
