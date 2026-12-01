@@ -951,3 +951,12 @@ img,video,iframe{max-width:100%}
 .current-company-bottom a b{color:#00a9cf;margin-left:12px;font-size:15px}
 .current-company-index{position:absolute;right:24px;top:22px;color:rgba(255,255,255,.5);font:8px var(--mono);letter-spacing:.12em}
 @media(max-width:600px){.current-company-card{min-height:300px;border-radius:12px}.current-company-content{padding:25px 20px}.current-company-brand{gap:13px;margin:28px 0}.current-company-symbol{width:48px;height:48px;font-size:13px}.current-company-brand h2{font-size:clamp(34px,10vw,52px)}.current-company-bottom{align-items:flex-start;flex-direction:column;gap:18px;font-size:8px}.current-company-index{right:14px;top:14px;font-size:7px}}
+
+
+/* Brand logo visibility correction: preserve source colours and give marks room */
+.home-brand-feature-mark{min-height:118px;padding:18px 4px}
+.home-brand-feature-mark img{display:block;width:auto;max-width:96%;max-height:108px;height:auto;object-fit:contain;filter:none!important;opacity:1!important}
+.home-brand-tile>div{height:64px;min-height:64px}
+.home-brand-tile img{display:block;width:auto;max-width:92%;max-height:58px;height:auto;object-fit:contain;filter:none!important;opacity:1!important}
+.home-brand-tile:hover img{filter:none!important;opacity:1!important}
+@media(max-width:700px){.home-brand-feature-mark{min-height:92px}.home-brand-feature-mark img{max-height:82px}.home-brand-tile>div{height:58px;min-height:58px}.home-brand-tile img{max-height:50px}}
