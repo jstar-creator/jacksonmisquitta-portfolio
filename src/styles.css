@@ -2926,3 +2926,10 @@ button{min-width:0}
 .admin-brand-preview-tile small{font:8px var(--mono);color:#d0d2c8;overflow-wrap:anywhere}
 .admin-brand-preview-empty{padding:28px 12px;text-align:center;color:var(--muted);font-size:12px}
 @media(max-width:600px){.admin-brand-preview-head{flex-direction:column}.admin-brand-preview-kicker{flex-direction:column}.admin-brand-preview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-brand-preview-title{align-items:flex-start}}
+
+/* Render the exact public brand section inside the admin preview without redesigning it */
+.admin-brand-preview-render{overflow:hidden;border:1px solid var(--line);background:#10110f;padding:0 clamp(18px,3vw,42px)}
+.admin-brand-preview-render .home-brand-index{width:100%;max-width:none;margin:0;padding:clamp(36px,5vw,70px) 0}
+.admin-brand-preview-render .home-brand-index:before{inset:0}
+.admin-brand-preview-render .home-brand-featured{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:760px){.admin-brand-preview-render{padding:0 16px}.admin-brand-preview-render .home-brand-featured{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-brand-preview-render .home-brand-intro{align-items:flex-start;flex-direction:column}}
