@@ -997,3 +997,52 @@ img,video,iframe{max-width:100%}
  .current-company-art:before{background:linear-gradient(90deg,rgba(240,240,233,.92),rgba(240,240,233,.76))!important}
  .current-company-kicker,.current-company-wordmark p,.current-company-meta small,.current-company-meta strong,.current-company-meta a{color:#101923!important}
 }
+
+
+/* Current workplace — Reach & Teach colour field fading naturally into the real setup */
+.current-company-card{
+  background:linear-gradient(108deg,#063d58 0%,#075f79 22%,#087f91 39%,#153c43 53%,#111716 69%,#111716 100%)!important;
+  border-color:rgba(74,190,205,.28)!important;
+  color:#f7fbfa!important;
+}
+.current-company-content{position:relative;z-index:2;width:min(760px,62%)!important}
+.current-company-kicker{color:rgba(255,255,255,.9)!important}
+.current-company-kicker span{background:#b9e85b!important}
+.current-company-wordmark{gap:11px}
+.current-company-logo{
+  width:min(100%,480px)!important;
+  max-height:150px!important;
+  object-fit:contain!important;
+  object-position:left center!important;
+  background:transparent!important;
+  padding:0!important;
+  filter:drop-shadow(0 4px 18px rgba(0,0,0,.12))!important;
+}
+.current-company-wordmark h2{color:#fff!important}
+.current-company-wordmark h2 em{color:#9ee9f0!important}
+.current-company-wordmark p{color:rgba(235,250,249,.78)!important}
+.current-company-divider{background:rgba(255,255,255,.25)!important}
+.current-company-meta small{color:rgba(236,250,249,.66)!important}
+.current-company-meta strong{color:#fff!important}
+.current-company-meta a{color:#fff!important}
+.current-company-meta a b{color:#b9e85b!important}
+.current-company-side-note{color:rgba(255,255,255,.6)!important}
+.current-company-side-note span:first-child{color:#b9e85b!important}
+.current-company-art{
+  z-index:0!important;
+  inset:0 0 0 39%!important;
+  background:#111!important;
+}
+.current-company-art:before{
+  background:linear-gradient(90deg,#087f91 0%,rgba(8,127,145,.82) 10%,rgba(8,87,105,.52) 28%,rgba(10,35,40,.12) 55%,rgba(10,18,18,.04) 100%),linear-gradient(0deg,rgba(7,20,22,.22),transparent 50%)!important;
+}
+.current-company-art img{object-fit:cover!important;object-position:center right!important}
+.current-company-image-placeholder{color:#c9e6e4!important;background:linear-gradient(135deg,#075f79,#102c30)!important}
+@media(max-width:700px){
+ .current-company-card{background:linear-gradient(155deg,#075f79 0%,#087f91 44%,#111716 100%)!important}
+ .current-company-content{width:100%!important}
+ .current-company-art{inset:34% 0 0!important;opacity:.62!important}
+ .current-company-art:before{background:linear-gradient(180deg,#087f91 0%,rgba(8,127,145,.58) 24%,rgba(10,18,18,.1) 100%)!important}
+ .current-company-kicker,.current-company-wordmark p,.current-company-meta small,.current-company-meta strong,.current-company-meta a{color:#fff!important}
+ .current-company-logo{max-width:100%!important;max-height:120px!important}
+}
