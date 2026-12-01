@@ -96,7 +96,7 @@ function CurrentCompanySection(){
       <div className="current-company-content">
         <span className="current-company-kicker"><i/> CURRENTLY WORKING AT</span>
         <div className="current-company-brand"><span className="current-company-symbol">R<span>&amp;</span>T</span><div><h2>Reach <em>&amp;</em> Teach</h2><small>LEARNING SOLUTIONS</small></div></div>
-        <div className="current-company-bottom"><span>VIDEO EDITOR &amp; MOTION GRAPHICS ARTIST</span><a href="https://in.linkedin.com/company/reachandteach" target="_blank" rel="noreferrer">VIEW COMPANY <b>↗</b></a></div>
+        <div className="current-company-bottom"><span>SENIOR VIDEO EDITOR</span><a href="https://in.linkedin.com/company/reachandteach" target="_blank" rel="noreferrer">VIEW COMPANY <b>↗</b></a></div>
       </div>
       <span className="current-company-index">PRESENT / 2026</span>
     </div>
