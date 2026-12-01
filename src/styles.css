@@ -2548,3 +2548,100 @@ button{min-width:0}
  .resume-tools{font-size:8.5pt!important}
  .resume-bottom{margin-top:4pt!important;padding-top:14pt!important}
 }
+
+/* Resume — rebuilt as a designed CV document and browser-native PDF export */
+.resume-page{width:min(1120px,calc(100% - 12vw))!important;max-width:1120px!important;margin:0 auto!important;padding:38px 0 100px!important}
+.resume-toolbar{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-bottom:26px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.resume-toolbar>div{display:flex;flex-direction:column;gap:7px}
+.resume-toolbar .eyebrow{color:var(--lime);font:9px var(--mono);letter-spacing:.16em}
+.resume-toolbar-note{color:var(--muted);font-size:12px}
+.resume-download{display:flex;align-items:center;gap:18px;padding:13px 16px;border:1px solid rgba(201,239,118,.5);border-radius:3px;background:rgba(201,239,118,.08);color:var(--fg);font:9px var(--mono);letter-spacing:.1em;cursor:pointer;transition:background .2s,border-color .2s}
+.resume-download b{color:var(--lime);font-weight:500}
+.resume-download:hover{background:rgba(201,239,118,.16);border-color:var(--lime)}
+.resume-document{position:relative;padding:clamp(26px,5vw,64px);background:#f3f1e9;color:#171a16;box-shadow:0 24px 90px rgba(0,0,0,.24);overflow:hidden}
+.cv-header{display:grid;grid-template-columns:minmax(0,1fr) 235px;gap:30px 40px;padding-bottom:26px;border-bottom:1px solid #c9c9bc}
+.cv-header-main{min-width:0}
+.cv-kicker,.cv-contact-label,.cv-date,.cv-work-index,.cv-expertise-grid article>span,.cv-tool-group>b,.cv-header-foot,.cv-footer{font-family:var(--mono);letter-spacing:.12em}
+.cv-kicker{display:block;margin-bottom:25px;color:#65743e;font-size:8px}
+.cv-header h1{margin:0 0 23px;font-size:clamp(68px,9.2vw,116px);line-height:.78;letter-spacing:-.105em;font-weight:600;color:#181b16}
+.cv-header h1 em{font-family:Georgia,serif;font-weight:400;color:#738b42}
+.cv-role{max-width:580px;margin:0;color:#53584d;font-size:11px;line-height:1.8;letter-spacing:.045em}
+.cv-role i{padding:0 4px;color:#8ba34d;font-style:normal}
+.cv-contact{display:flex;flex-direction:column;align-items:flex-start;gap:11px;padding:5px 0 0 20px;border-left:1px solid #c9c9bc;font:10px var(--mono);overflow-wrap:anywhere}
+.cv-contact-label{margin-bottom:5px;color:#77834f;font-size:8px}
+.cv-contact a{color:#242920;text-decoration:none}
+.cv-contact a:hover{color:#70883e}
+.cv-contact a b{color:#81984a}
+.cv-contact>span:last-child{color:#74786d}
+.cv-header-foot{grid-column:1/-1;display:flex;justify-content:space-between;gap:12px;padding-top:14px;border-top:1px solid #deded4;color:#7b7e72;font-size:7px}
+.cv-section{display:grid;grid-template-columns:155px minmax(0,1fr);gap:28px;padding:25px 0;border-bottom:1px solid #d2d2c8;break-inside:avoid}
+.cv-section-label{display:flex;align-items:flex-start;gap:10px}
+.cv-section-label>span{padding-top:3px;color:#80954d;font:8px var(--mono)}
+.cv-section-label h2{margin:0;color:#22261e;font-size:17px;font-weight:600;letter-spacing:-.045em}
+.cv-section-content{min-width:0}
+.cv-lead{max-width:670px;margin:0 0 11px;color:#20251c;font-size:clamp(16px,1.8vw,21px);line-height:1.48;letter-spacing:-.025em}
+.cv-section-content>p:not(.cv-lead),.cv-experience-item p,.cv-work-item p,.cv-expertise-grid p{margin:0;color:#5b6055;font-size:10px;line-height:1.85}
+.cv-experience{display:flex;flex-direction:column;gap:20px}
+.cv-experience-item{display:grid;grid-template-columns:135px minmax(0,1fr);gap:18px}
+.cv-date{padding-top:4px;color:#778b46;font-size:7px;line-height:1.7}
+.cv-experience-item h3,.cv-work-item h3,.cv-expertise-grid h3{margin:0 0 7px;color:#20241c;font-size:14px;line-height:1.35;letter-spacing:-.035em}
+.cv-work-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px}
+.cv-work-item{min-width:0;padding-top:10px;border-top:1px solid #bfc5ad}
+.cv-work-index{display:block;margin-bottom:8px;color:#7b8f4c;font-size:7px}
+.cv-work-item h3{font-size:13px}
+.cv-expertise-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cv-expertise-grid article{padding-top:10px;border-top:1px solid #bfc5ad}
+.cv-expertise-grid article>span{display:block;margin-bottom:9px;color:#7b8f4c;font-size:7px}
+.cv-expertise-grid h3{font-size:13px}
+.cv-tool-section{padding-bottom:22px}
+.cv-tool-group{display:grid;grid-template-columns:145px minmax(0,1fr);gap:15px;margin-bottom:10px}
+.cv-tool-group:last-child{margin-bottom:0}
+.cv-tool-group>b{padding-top:3px;color:#7b8f4c;font-size:7px;line-height:1.7}
+.cv-tool-group p{margin:0;color:#41473c;font-size:10px;line-height:1.8}
+.cv-footer{display:flex;justify-content:space-between;align-items:center;gap:18px;padding-top:20px;color:#73796a;font-size:7px}
+.cv-footer a{color:#566d2f;font-size:9px;text-decoration:none;overflow-wrap:anywhere}
+@media(max-width:760px){
+ .resume-page{width:calc(100% - 32px)!important;padding:22px 0 65px!important}
+ .resume-toolbar{align-items:flex-start;flex-direction:column}
+ .resume-document{padding:25px 20px}
+ .cv-header{grid-template-columns:1fr;gap:22px}
+ .cv-header h1{font-size:clamp(66px,17vw,100px)}
+ .cv-contact{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;padding:16px 0 0;border-left:0;border-top:1px solid #c9c9bc}
+ .cv-contact-label{grid-column:1/-1}
+ .cv-header-foot{flex-direction:column;gap:7px}
+ .cv-section{grid-template-columns:1fr;gap:15px;padding:22px 0}
+ .cv-experience-item{grid-template-columns:1fr;gap:6px}
+ .cv-work-grid{grid-template-columns:1fr}
+ .cv-expertise-grid{grid-template-columns:1fr;gap:14px}
+ .cv-tool-group{grid-template-columns:1fr;gap:4px}
+ .cv-footer{align-items:flex-start;flex-direction:column}
+}
+@page{size:A4;margin:13mm}
+@media print{
+ html,body,#root{width:100%!important;min-width:0!important;background:#fff!important;color:#171a16!important}
+ body{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+ .site-header,.site-footer,.resume-toolbar,.no-print{display:none!important}
+ .resume-page{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+ .resume-document{width:100%!important;margin:0!important;padding:0!important;background:#f3f1e9!important;color:#171a16!important;box-shadow:none!important;overflow:visible!important}
+ .cv-header{grid-template-columns:minmax(0,1fr) 190px!important;gap:18px 24px!important;padding-bottom:17px!important}
+ .cv-kicker{margin-bottom:15px!important;font-size:7px!important}
+ .cv-header h1{font-size:58pt!important;margin-bottom:14px!important}
+ .cv-role{font-size:8pt!important}
+ .cv-contact{gap:7px!important;padding-left:14px!important;font-size:7pt!important}
+ .cv-header-foot{font-size:6pt!important}
+ .cv-section{grid-template-columns:112px minmax(0,1fr)!important;gap:20px!important;padding:16px 0!important;break-inside:avoid!important}
+ .cv-section-label h2{font-size:12pt!important}
+ .cv-lead{font-size:12pt!important}
+ .cv-section-content>p:not(.cv-lead),.cv-experience-item p,.cv-work-item p,.cv-expertise-grid p{font-size:7.5pt!important;line-height:1.55!important}
+ .cv-experience{gap:13px!important}
+ .cv-experience-item{grid-template-columns:105px minmax(0,1fr)!important;gap:12px!important}
+ .cv-experience-item h3,.cv-work-item h3,.cv-expertise-grid h3{font-size:10pt!important}
+ .cv-date,.cv-work-index,.cv-expertise-grid article>span,.cv-tool-group>b{font-size:6pt!important}
+ .cv-work-grid{gap:12px 18px!important}
+ .cv-expertise-grid{gap:10px!important}
+ .cv-tool-group{grid-template-columns:120px minmax(0,1fr)!important;gap:10px!important;margin-bottom:7px!important}
+ .cv-tool-group p{font-size:7.5pt!important;line-height:1.55!important}
+ .cv-footer{padding-top:13px!important;font-size:6pt!important}
+ .cv-footer a{font-size:7pt!important}
+ a{color:inherit!important;text-decoration:none!important}
+}
