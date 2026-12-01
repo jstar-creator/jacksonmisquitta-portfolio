@@ -1046,3 +1046,34 @@ img,video,iframe{max-width:100%}
  .current-company-kicker,.current-company-wordmark p,.current-company-meta small,.current-company-meta strong,.current-company-meta a{color:#fff!important}
  .current-company-logo{max-width:100%!important;max-height:120px!important}
 }
+
+
+/* Fade the workstation photograph itself into the coloured company panel */
+.current-company-art{opacity:1!important}
+.current-company-art img{
+  opacity:.34!important;
+  filter:saturate(.72) contrast(.92)!important;
+  transition:opacity .3s ease;
+}
+.current-company-art:before{
+  background:
+    linear-gradient(90deg,
+      #087f91 0%,
+      rgba(8,127,145,.96) 12%,
+      rgba(8,105,120,.82) 30%,
+      rgba(8,65,75,.62) 52%,
+      rgba(8,35,40,.42) 76%,
+      rgba(10,18,18,.28) 100%),
+    linear-gradient(0deg,rgba(7,20,22,.25),rgba(7,20,22,.08))!important;
+}
+@media(max-width:700px){
+  .current-company-art{opacity:1!important}
+  .current-company-art img{opacity:.28!important}
+  .current-company-art:before{
+    background:linear-gradient(180deg,
+      #087f91 0%,
+      rgba(8,127,145,.94) 18%,
+      rgba(8,85,98,.7) 50%,
+      rgba(10,18,18,.34) 100%)!important;
+  }
+}
