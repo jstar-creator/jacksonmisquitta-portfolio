@@ -967,3 +967,33 @@ img,video,iframe{max-width:100%}
 .current-company-upload-previews small{font:8px var(--mono);letter-spacing:.1em;color:var(--muted)}
 .current-company-upload-previews img{width:100%;height:150px;object-fit:contain;background:#171916;border-radius:5px}
 @media(max-width:700px){.current-company-art{inset:0;opacity:.30}.current-company-art:before{background:linear-gradient(90deg,rgba(13,16,15,.82),rgba(13,16,15,.5)),linear-gradient(0deg,rgba(13,16,15,.4),transparent)}.current-company-logo{max-width:100%;max-height:100px}.current-company-upload-previews{grid-template-columns:1fr}}
+
+
+
+/* Current workplace contrast theme — light panel for the dark navy company logo */
+.current-company-card{background:#f0f0e9!important;border-color:rgba(15,25,35,.18)!important;color:#111923!important}
+.current-company-content{position:relative;z-index:2}
+.current-company-kicker{color:#27323a!important}
+.current-company-kicker span{background:#a8d83e!important}
+.current-company-wordmark{gap:9px}
+.current-company-logo{width:min(100%,540px)!important;max-height:190px!important;object-fit:contain!important;object-position:left center!important;background:transparent!important;padding:0!important;filter:none!important}
+.current-company-wordmark h2{color:#101923!important}
+.current-company-wordmark h2 em{color:#00a5ca!important}
+.current-company-wordmark p{color:#33434c!important}
+.current-company-divider{background:rgba(15,25,35,.2)!important}
+.current-company-meta small{color:#56616a!important}
+.current-company-meta strong{color:#101923!important}
+.current-company-meta a{color:#101923!important}
+.current-company-meta a b{color:#009fc4!important}
+.current-company-side-note{color:rgba(16,25,35,.62)!important}
+.current-company-side-note span:first-child{color:#719b18!important}
+.current-company-art{background:#e3e5e0!important}
+.current-company-art:before{background:linear-gradient(90deg,#f0f0e9 0%,rgba(240,240,233,.86) 10%,rgba(240,240,233,.16) 48%,rgba(240,240,233,.04) 100%),linear-gradient(0deg,rgba(16,25,35,.08),transparent 48%)!important}
+.current-company-art img{object-fit:contain!important;object-position:center right!important}
+.current-company-image-placeholder{color:#5c6568!important;background:linear-gradient(135deg,#e2e5df,#cfd4ce)!important}
+@media(max-width:700px){
+ .current-company-card{background:#f0f0e9!important}
+ .current-company-art{opacity:.18!important}
+ .current-company-art:before{background:linear-gradient(90deg,rgba(240,240,233,.92),rgba(240,240,233,.76))!important}
+ .current-company-kicker,.current-company-wordmark p,.current-company-meta small,.current-company-meta strong,.current-company-meta a{color:#101923!important}
+}
