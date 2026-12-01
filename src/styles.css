@@ -855,3 +855,17 @@ img,video,iframe{max-width:100%}
  .hero-name-title{font-size:clamp(59px,15vw,72px)!important}
  .hero-name-rule{gap:10px;flex-direction:column}
 }
+
+
+/* Reel import progress */
+.reel-import-progress{margin:18px 0 8px;padding:18px;border:1px solid var(--line,#343434);background:var(--panel,#171717);border-radius:12px}
+.reel-progress-heading,.reel-progress-meta{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.reel-progress-heading strong{font-size:14px;font-weight:600;line-height:1.5}
+.reel-progress-heading b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.reel-progress-track{height:8px;margin:14px 0 10px;border-radius:20px;overflow:hidden;background:rgba(127,127,127,.2)}
+.reel-progress-track span{display:block;height:100%;border-radius:inherit;background:var(--accent,#c6a77b);transition:width .45s ease}
+.reel-progress-meta{font-size:12px;opacity:.72;font-variant-numeric:tabular-nums}
+.reel-progress-steps{display:flex;justify-content:space-between;gap:8px;margin-top:16px;padding-top:12px;border-top:1px solid var(--line,#343434)}
+.reel-progress-steps span{font-size:10px;letter-spacing:.08em;opacity:.4}
+.reel-progress-steps span.active{opacity:1}
+@media(max-width:600px){.reel-import-progress{padding:14px}.reel-progress-heading,.reel-progress-meta{gap:8px}.reel-progress-heading strong{font-size:12px}.reel-progress-steps span{font-size:8px}}
