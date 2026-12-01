@@ -1285,3 +1285,69 @@ img,video,iframe{max-width:100%}
 .photo-crop-actions{display:flex;justify-content:space-between;align-items:center;gap:14px;border-top:1px solid var(--line);padding-top:18px}
 .photo-crop-actions .primary-btn{min-width:190px}
 @media(max-width:600px){.photo-crop-backdrop{padding:10px}.photo-crop-dialog{padding:15px}.photo-crop-head h3{font-size:20px}.photo-crop-controls label{grid-template-columns:1fr 44px;gap:8px}.photo-crop-controls label input{grid-column:1/2;grid-row:2}.photo-crop-controls output{grid-column:2;grid-row:2}.photo-crop-actions{align-items:stretch;flex-direction:column-reverse}.photo-crop-actions button{width:100%}}
+
+
+/* Current workplace: white monochrome logo and visible two-way photo blend */
+.current-company-logo{
+  filter:brightness(0) invert(1)!important;
+  opacity:1!important;
+  mix-blend-mode:normal!important;
+  background:transparent!important;
+  padding:0!important;
+  box-shadow:none!important;
+}
+.current-company-card{
+  background:linear-gradient(105deg,
+    #073e58 0%,
+    #087c8d 27%,
+    #07949d 44%,
+    #087987 58%,
+    #12343a 77%,
+    #101819 100%)!important;
+}
+.current-company-art{
+  inset:0 0 0 43%!important;
+  overflow:hidden!important;
+  background:transparent!important;
+  -webkit-mask-image:none!important;
+  mask-image:none!important;
+}
+.current-company-art:before{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  z-index:2!important;
+  inset:0!important;
+  pointer-events:none!important;
+  background:linear-gradient(90deg,
+    #07949d 0%,
+    rgba(7,148,157,.94) 12%,
+    rgba(7,130,143,.76) 27%,
+    rgba(7,104,119,.43) 43%,
+    rgba(7,70,84,.12) 60%,
+    transparent 78%)!important;
+}
+.current-company-art img{
+  position:relative!important;
+  z-index:1!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+  object-position:center right!important;
+  opacity:.92!important;
+  filter:saturate(.94) contrast(1.02)!important;
+  -webkit-mask-image:none!important;
+  mask-image:none!important;
+}
+@media(max-width:700px){
+  .current-company-art{inset:38% 0 0!important}
+  .current-company-art:before{
+    background:linear-gradient(180deg,
+      #078d99 0%,
+      rgba(7,141,153,.88) 16%,
+      rgba(7,105,121,.52) 38%,
+      rgba(7,70,84,.12) 66%,
+      transparent 88%)!important;
+  }
+  .current-company-art img{opacity:.9!important}
+}
