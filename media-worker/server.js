@@ -19,7 +19,8 @@ function resolveDownloadedFiles(saved,dir){const values=Array.isArray(saved)?sav
 const app=express();
 app.use(express.json({limit:'1mb'}));
 const allowed=(process.env.ALLOWED_ORIGINS||'').split(',').map(x=>x.trim()).filter(Boolean);
-app.use(cors({origin(origin,cb){if(!origin||allowed.includes(origin))return cb(null,true);cb(new Error('Origin not allowed'))}}));
+function isAllowedOrigin(origin){if(!origin)return true;if(allowed.includes(origin))return true;try{const u=new URL(origin);return u.protocol==='https:'&&(u.hostname==='jacksonmisquitta-portfolio.pages.dev'||u.hostname.endsWith('.jacksonmisquitta-portfolio.pages.dev'))}catch{return false}}
+app.use(cors({origin(origin,cb){if(isAllowedOrigin(origin))return cb(null,true);cb(new Error('Origin not allowed'))}}));
 const supabase=createClient(process.env.SUPABASE_URL,process.env.SUPABASE_SERVICE_ROLE_KEY,{auth:{persistSession:false,autoRefreshToken:false}});
 const bucket=process.env.SUPABASE_STORAGE_BUCKET||'portfolio-media';
 const maxBytes=Number(process.env.MAX_DOWNLOAD_MB||250)*1024*1024;
