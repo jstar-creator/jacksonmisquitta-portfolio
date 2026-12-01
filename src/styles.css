@@ -869,3 +869,6 @@ img,video,iframe{max-width:100%}
 .reel-progress-steps span{font-size:10px;letter-spacing:.08em;opacity:.4}
 .reel-progress-steps span.active{opacity:1}
 @media(max-width:600px){.reel-import-progress{padding:14px}.reel-progress-heading,.reel-progress-meta{gap:8px}.reel-progress-heading strong{font-size:12px}.reel-progress-steps span{font-size:8px}}
+
+.reel-progress-track span.indeterminate{width:34%!important;animation:reel-progress-sweep 1.35s ease-in-out infinite alternate}
+@keyframes reel-progress-sweep{from{transform:translateX(0)}to{transform:translateX(190%)}}
