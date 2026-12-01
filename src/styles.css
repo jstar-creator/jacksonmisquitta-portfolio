@@ -2352,3 +2352,17 @@ button{min-width:0}
  .mobile-menu-toggle{padding:9px 10px}
  .home-brand-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* Legal and privacy pages */
+.footer-legal{display:flex;gap:18px;align-items:center}
+.footer-legal a{font:9px var(--mono);letter-spacing:.08em;color:var(--muted)}
+.footer-legal a:hover{color:var(--lime)}
+.legal-page{max-width:1040px;margin:0 auto;padding-top:95px;padding-bottom:130px}
+.legal-page>.page-title{font-size:clamp(54px,8vw,100px);margin:34px 0 18px}
+.legal-updated{font:10px var(--mono);letter-spacing:.08em;color:var(--muted);margin:0 0 48px}
+.legal-lead{font-size:clamp(19px,2.5vw,27px);line-height:1.6;letter-spacing:-.025em;max-width:820px;color:#dedfd6;margin:0 0 58px}
+.legal-page section{border-top:1px solid var(--line);padding:28px 0 32px;max-width:850px}
+.legal-page section h2{font-size:19px;letter-spacing:-.035em;margin:0 0 16px}
+.legal-page section p{font-size:14px;line-height:1.9;color:#b8baaf;margin:10px 0}
+.legal-page section a{color:var(--lime);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:720px){.footer-legal{width:100%;justify-content:flex-start;flex-wrap:wrap;gap:14px;padding:8px 0}.legal-page{padding-top:70px;padding-bottom:85px}.legal-page>.page-title{font-size:clamp(48px,13vw,76px);overflow-wrap:anywhere}.legal-lead{margin-bottom:38px}.legal-page section{padding:23px 0}.legal-page section p{font-size:13px}}
