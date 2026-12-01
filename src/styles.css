@@ -2374,3 +2374,9 @@ button{min-width:0}
 .home-reel-open .home-collage-play{pointer-events:none}
 .home-reel-audio{z-index:4!important}
 .home-collage-reel-caption{position:relative;z-index:3}
+
+/* Make the homepage destination explicit in the primary navigation */
+.site-nav a[href="/"]{color:var(--lime)}
+.site-mark{cursor:pointer}
+.site-mark:focus-visible{outline:2px solid var(--lime);outline-offset:6px;border-radius:3px}
+@media(max-width:760px){.site-nav a[href="/"]{display:block}}
