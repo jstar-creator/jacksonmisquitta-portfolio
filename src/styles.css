@@ -2366,3 +2366,11 @@ button{min-width:0}
 .legal-page section p{font-size:14px;line-height:1.9;color:#b8baaf;margin:10px 0}
 .legal-page section a{color:var(--lime);text-decoration:underline;text-underline-offset:3px}
 @media(max-width:720px){.footer-legal{width:100%;justify-content:flex-start;flex-wrap:wrap;gap:14px;padding:8px 0}.legal-page{padding-top:70px;padding-bottom:85px}.legal-page>.page-title{font-size:clamp(48px,13vw,76px);overflow-wrap:anywhere}.legal-lead{margin-bottom:38px}.legal-page section{padding:23px 0}.legal-page section p{font-size:13px}}
+
+/* Reel preview controls: keep audio separate from the navigation link */
+.home-collage-reel{display:block;min-width:0}
+.home-reel-open{position:absolute;inset:0;display:block;z-index:2}
+.home-reel-open .home-collage-reel-tag{pointer-events:none}
+.home-reel-open .home-collage-play{pointer-events:none}
+.home-reel-audio{z-index:4!important}
+.home-collage-reel-caption{position:relative;z-index:3}
