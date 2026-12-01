@@ -2320,3 +2320,35 @@ pre,code{max-width:100%;overflow-x:auto}
  .site-footer,.footer-top,.footer-bottom{min-width:0;flex-wrap:wrap;gap:16px}
  .footer-bottom>div{display:flex;flex-wrap:wrap;gap:14px}
 }
+
+
+/* Final responsive QA hardening */
+html{overflow-x:clip;scrollbar-gutter:stable}
+body{overflow-x:clip;max-width:100vw}
+#root{overflow-x:clip;min-height:100vh}
+main,.section,.page,.admin-shell,.admin-content,.admin-panel,.editor-form,.form-grid{min-width:0;max-width:100%}
+h1,h2,h3,h4,p,a,small,strong,span,label{overflow-wrap:anywhere}
+img,video,iframe{height:auto;max-width:100%}
+button,a,input,select,textarea{touch-action:manipulation}
+button{min-width:0}
+@media(max-width:760px){
+ .site-header{position:relative;z-index:100;display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;min-width:0}
+ .site-header .site-nav{z-index:120;max-height:calc(100svh - 76px);overflow-y:auto;overflow-x:hidden}
+ .site-header .site-nav a{min-height:44px;display:flex;align-items:center}
+ .mobile-menu-toggle{min-height:42px;cursor:pointer}
+ .site-footer{width:100%;overflow:hidden}
+ .footer-top,.footer-bottom{align-items:flex-start}
+ .footer-email{max-width:100%;overflow-wrap:anywhere}
+ .form-grid{grid-template-columns:minmax(0,1fr)!important}
+ .form-grid>*{min-width:0}
+ .admin-top,.admin-tabs,.admin-list-head,.reel-admin-item{min-width:0;max-width:100%}
+ .admin-tabs{overflow-x:auto;overscroll-behavior-x:contain}
+ .contact-page,.page,.home-page,.work-page,.reels-page{max-width:100%;overflow-x:clip}
+}
+@media(max-width:380px){
+ .site-header{grid-template-columns:minmax(0,1fr) auto}
+ .site-header .header-contact{display:none}
+ .site-mark{font-size:21px}
+ .mobile-menu-toggle{padding:9px 10px}
+ .home-brand-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
