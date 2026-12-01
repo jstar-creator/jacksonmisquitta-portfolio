@@ -1204,3 +1204,66 @@ img,video,iframe{max-width:100%}
     mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.08) 15%,rgba(0,0,0,.55) 38%,#000 60%,#000 100%)!important;
   }
 }
+
+
+/* Workplace final polish: transparent logo + show the complete real setup photo */
+.current-company-logo{
+  background:transparent!important;
+  padding:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  filter:drop-shadow(0 2px 12px rgba(0,18,28,.28))!important;
+  mix-blend-mode:normal!important;
+  width:min(100%,430px)!important;
+  max-height:160px!important;
+}
+.current-company-wordmark{
+  position:relative;
+  isolation:isolate;
+}
+.current-company-wordmark:before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  left:-22px;
+  top:-18px;
+  width:min(470px,calc(100% + 44px));
+  height:calc(100% + 36px);
+  background:radial-gradient(ellipse at 30% 48%,rgba(126,226,231,.16),rgba(126,226,231,.06) 48%,transparent 78%);
+  pointer-events:none;
+}
+.current-company-art{
+  inset:0 0 0 39%!important;
+  overflow:hidden!important;
+  background:transparent!important;
+}
+.current-company-art img{
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  object-position:right center!important;
+  opacity:1!important;
+  filter:none!important;
+  -webkit-mask-image:linear-gradient(90deg,
+    transparent 0%,
+    rgba(0,0,0,.12) 12%,
+    rgba(0,0,0,.52) 29%,
+    #000 47%,
+    #000 100%)!important;
+  mask-image:linear-gradient(90deg,
+    transparent 0%,
+    rgba(0,0,0,.12) 12%,
+    rgba(0,0,0,.52) 29%,
+    #000 47%,
+    #000 100%)!important;
+}
+@media(max-width:700px){
+  .current-company-logo{width:min(100%,340px)!important;max-height:125px!important}
+  .current-company-art{inset:38% 0 0!important}
+  .current-company-art img{
+    object-fit:contain!important;
+    object-position:center bottom!important;
+    -webkit-mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.3) 24%,#000 55%,#000 100%)!important;
+    mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.3) 24%,#000 55%,#000 100%)!important;
+  }
+}
