@@ -1267,3 +1267,21 @@ img,video,iframe{max-width:100%}
     mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.3) 24%,#000 55%,#000 100%)!important;
   }
 }
+
+
+/* Admin photo cropper */
+.photo-crop-backdrop{position:fixed;z-index:9999;inset:0;background:rgba(0,0,0,.82);backdrop-filter:blur(10px);display:grid;place-items:center;padding:22px}
+.photo-crop-dialog{width:min(760px,100%);max-height:min(92vh,900px);overflow:auto;background:#151714;border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:clamp(16px,3vw,28px);color:#f4f4ed;box-shadow:0 24px 90px rgba(0,0,0,.55)}
+.photo-crop-head{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;margin-bottom:18px}
+.photo-crop-head span{font:9px var(--mono);letter-spacing:.16em;color:var(--lime)}
+.photo-crop-head h3{font-size:24px;margin:8px 0 5px;letter-spacing:-.04em}
+.photo-crop-head p{margin:0;color:var(--muted);font-size:12px}
+.photo-crop-preview{width:100%;aspect-ratio:16/9;overflow:hidden;background:#080a09;border:1px solid rgba(255,255,255,.18);border-radius:8px;position:relative}
+.photo-crop-preview img{width:100%;height:100%;object-fit:cover;object-position:var(--crop-x) var(--crop-y);transform:scale(var(--crop-zoom));transform-origin:var(--crop-x) var(--crop-y)}
+.photo-crop-controls{display:grid;grid-template-columns:1fr;gap:15px;padding:20px 0}
+.photo-crop-controls label{display:grid;grid-template-columns:170px 1fr 54px;align-items:center;gap:14px;color:#d3d6cc;font:9px var(--mono);letter-spacing:.08em}
+.photo-crop-controls input{width:100%;accent-color:var(--lime)}
+.photo-crop-controls output{text-align:right;color:var(--lime)}
+.photo-crop-actions{display:flex;justify-content:space-between;align-items:center;gap:14px;border-top:1px solid var(--line);padding-top:18px}
+.photo-crop-actions .primary-btn{min-width:190px}
+@media(max-width:600px){.photo-crop-backdrop{padding:10px}.photo-crop-dialog{padding:15px}.photo-crop-head h3{font-size:20px}.photo-crop-controls label{grid-template-columns:1fr 44px;gap:8px}.photo-crop-controls label input{grid-column:1/2;grid-row:2}.photo-crop-controls output{grid-column:2;grid-row:2}.photo-crop-actions{align-items:stretch;flex-direction:column-reverse}.photo-crop-actions button{width:100%}}
