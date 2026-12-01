@@ -1524,3 +1524,94 @@ img,video,iframe{max-width:100%}
 @media(max-width:900px){.home-reel-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.home-longform-grid{grid-template-columns:1fr}.home-longform-grid .longform-card{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){.home-reels>.section-heading{align-items:flex-start;flex-direction:column}.home-reel-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.home-longform-heading{align-items:flex-start;flex-direction:column}.home-longform-grid .longform-card{grid-template-columns:1fr}.home-longform-grid .longform-thumb{aspect-ratio:16/9}}
 @media(max-width:420px){.home-reel-grid{grid-template-columns:1fr}.home-reel-media{aspect-ratio:16/10}.home-reel-media video{object-fit:cover}}
+
+
+/* FINAL workplace image composition — one full-size layer, masked into teal */
+.current-company-card{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  background:linear-gradient(110deg,#07536b 0%,#087f8d 48%,#07515f 100%)!important;
+}
+.current-company-art{
+  position:absolute!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  z-index:0!important;
+  overflow:hidden!important;
+  background:transparent!important;
+  -webkit-mask-image:none!important;
+  mask-image:none!important;
+}
+.current-company-art:before{content:none!important;display:none!important}
+.current-company-art img{
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  max-height:none!important;
+  object-fit:cover!important;
+  object-position:center center!important;
+  opacity:1!important;
+  filter:none!important;
+  border:0!important;
+  border-radius:0!important;
+  -webkit-mask-image:linear-gradient(90deg,
+    transparent 0%,
+    transparent 30%,
+    rgba(0,0,0,.025) 36%,
+    rgba(0,0,0,.10) 42%,
+    rgba(0,0,0,.24) 48%,
+    rgba(0,0,0,.46) 55%,
+    rgba(0,0,0,.72) 64%,
+    rgba(0,0,0,.92) 74%,
+    #000 84%)!important;
+  mask-image:linear-gradient(90deg,
+    transparent 0%,
+    transparent 30%,
+    rgba(0,0,0,.025) 36%,
+    rgba(0,0,0,.10) 42%,
+    rgba(0,0,0,.24) 48%,
+    rgba(0,0,0,.46) 55%,
+    rgba(0,0,0,.72) 64%,
+    rgba(0,0,0,.92) 74%,
+    #000 84%)!important;
+}
+.current-company-content{position:relative!important;z-index:2!important}
+.current-company-side-note{position:absolute!important;z-index:3!important}
+.current-company-logo{
+  filter:brightness(0) invert(1)!important;
+  opacity:1!important;
+  mix-blend-mode:normal!important;
+  background:transparent!important;
+  padding:0!important;
+}
+@media(max-width:700px){
+  .current-company-art{inset:0!important}
+  .current-company-art img{
+    inset:0!important;
+    width:100%!important;
+    height:100%!important;
+    object-fit:cover!important;
+    object-position:center center!important;
+    -webkit-mask-image:linear-gradient(180deg,
+      transparent 0%,
+      transparent 32%,
+      rgba(0,0,0,.04) 39%,
+      rgba(0,0,0,.16) 47%,
+      rgba(0,0,0,.42) 57%,
+      rgba(0,0,0,.76) 70%,
+      #000 84%)!important;
+    mask-image:linear-gradient(180deg,
+      transparent 0%,
+      transparent 32%,
+      rgba(0,0,0,.04) 39%,
+      rgba(0,0,0,.16) 47%,
+      rgba(0,0,0,.42) 57%,
+      rgba(0,0,0,.76) 70%,
+      #000 84%)!important;
+  }
+}
