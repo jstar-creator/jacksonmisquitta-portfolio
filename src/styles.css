@@ -2425,3 +2425,21 @@ button{min-width:0}
  }
 }
 @media(prefers-reduced-motion:reduce){.site-header{transition:none}.site-header.is-scrolled .site-nav a{transition:none}}
+
+/* Public Reels audio control; keep homepage previews clean */
+.reel-timeline-audio{
+ position:absolute;z-index:4;right:10px;top:10px;
+ display:inline-flex;align-items:center;gap:5px;
+ padding:7px 10px;border:1px solid rgba(255,255,255,.4);
+ border-radius:999px;background:rgba(10,12,10,.76);
+ color:#fff;font:8px var(--mono);letter-spacing:.08em;
+ cursor:pointer;backdrop-filter:blur(10px);
+}
+.reel-timeline-audio span{font-size:12px;line-height:1}
+.reel-timeline-audio:hover{background:var(--lime);color:#111;border-color:var(--lime)}
+.longform-thumb.is-playing .longform-play,
+.longform-thumb.is-playing .longform-index,
+.longform-thumb.is-playing:before,
+.longform-thumb.is-playing:after{display:none!important;content:none!important}
+.longform-thumb.is-playing iframe{position:relative;z-index:2;background:#000}
+.home-reel-audio{display:none!important}
