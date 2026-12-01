@@ -2881,3 +2881,22 @@ button{min-width:0}
  .reel-detail-info{position:static;gap:20px}
  .reel-detail-footer{margin-top:45px;flex-direction:column}
 }
+
+/* Detail pages: keep portrait reels in a portrait frame, never stretch the timeline */
+.reel-detail-player-wrap{width:100%;max-width:460px;min-width:0;margin:0 auto}
+.reel-detail-player-wrap .reel-timeline{width:100%;max-width:460px;margin:0 auto;padding:10px}
+.reel-detail-player-wrap .reel-timeline-screen{width:100%;height:auto;aspect-ratio:9/16;max-height:none!important;min-height:0;background:#050605}
+.reel-detail-player-wrap .reel-timeline-screen video{width:100%;height:100%;object-fit:contain}
+.reel-detail-player-wrap .reel-timeline-play{width:48px;height:48px;left:14px;bottom:14px;font-size:16px}
+.reel-detail-player-wrap .reel-timeline-time{right:12px;bottom:18px;font-size:10px}
+.reel-detail-player-wrap .reel-timeline-audio{top:14px;right:14px;left:auto;width:auto;min-width:0;height:38px;padding:0 14px;border-radius:22px;font-size:9px;letter-spacing:.08em}
+.reel-detail-player-wrap .reel-timeline-controls{padding:12px 2px 4px}
+.reel-detail-player-wrap .reel-timeline-ruler{font-size:9px}
+.reel-detail-player-wrap .reel-track{height:20px}
+.reel-detail-player-caption{max-width:460px;margin:0 auto}
+@media(max-width:760px){
+ .reel-detail-player-wrap{max-width:min(100%,420px)}
+ .reel-detail-player-wrap .reel-timeline{max-width:100%}
+ .reel-detail-player-wrap .reel-timeline-screen{max-height:none!important;aspect-ratio:9/16}
+ .reel-detail-player-wrap .reel-timeline-audio{height:34px;padding:0 11px;font-size:8px}
+}
