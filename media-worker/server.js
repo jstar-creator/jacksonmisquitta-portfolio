@@ -29,12 +29,13 @@ function runWithProgress(cmd,args,{timeout=360000,onProgress=()=>{},duration=0,k
  return new Promise((resolve,reject)=>{
   const child=spawn(cmd,args,{stdio:['ignore','pipe','pipe']});let stdout='',stderr='',buffer='',timer;
   const fail=error=>{clearTimeout(timer);reject(error)};
-  timer=setTimeout(()=>{child.kill('SIGKILL');const e=new Error(cmd+' timed out');e.killed=true;fail(e)},timeout);
-  child.stdout.on('data',chunk=>{const data=chunk.toString();stdout+=data;buffer+=data;const lines=buffer.split(/\r?\n/);buffer=lines.pop()||'';for(const line of lines){
+  const consume=data=>{buffer+=data;const lines=buffer.split(/\r?\n/);buffer=lines.pop()||'';for(const line of lines){
    if(kind==='download'){const m=line.match(/\[download\]\s+(\d+(?:\.\d+)?)%.*?(?:at\s+(.+?)\s+ETA\s+(.+))?$/);if(m)onProgress(Number(m[1])/100,{speed:m[2]||'',eta:m[3]||''})}
    else if(line.startsWith('out_time_ms=')){const ms=Number(line.slice(12));if(duration>0&&Number.isFinite(ms))onProgress(Math.min(1,ms/(duration*1e6)),{})}
-  }});
-  child.stderr.on('data',chunk=>{stderr+=chunk.toString()});
+  }};
+  timer=setTimeout(()=>{child.kill('SIGKILL');const e=new Error(cmd+' timed out');e.killed=true;fail(e)},timeout);
+  child.stdout.on('data',chunk=>{const data=chunk.toString();stdout+=data;consume(data)});
+  child.stderr.on('data',chunk=>{const data=chunk.toString();stderr+=data;if(kind==='download')consume(data)});
   child.on('error',fail);
   child.on('close',code=>{clearTimeout(timer);if(code===0)resolve({stdout,stderr});else{const e=new Error(cmd+' exited with code '+code+': '+stderr.slice(-1600));e.code=code;reject(e)}});
  });
