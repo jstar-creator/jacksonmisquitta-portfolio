@@ -1900,3 +1900,88 @@ img,video,iframe{max-width:100%}
   .home-collage-title,.home-collage-long-head{align-items:flex-start!important;flex-direction:column!important}
   .home-collage-reel-caption h3{font-size:9px!important}
 }
+
+
+/* Design 07 restored: keep the creative collage composition, only reduce its scale */
+@media(min-width:701px){
+  .home-collage-section{
+    display:block!important;
+    padding-top:54px!important;
+    padding-bottom:62px!important;
+    overflow:hidden!important;
+  }
+  .home-collage-kicker{margin-bottom:20px!important}
+  .home-collage-short{padding-bottom:54px!important}
+  .home-collage-title,.home-collage-long-head{
+    display:flex!important;
+    flex-direction:row!important;
+    align-items:flex-end!important;
+    justify-content:space-between!important;
+    gap:24px!important;
+    margin-bottom:18px!important;
+  }
+  .home-collage-title h2,.home-collage-long-head h2{
+    font-size:clamp(48px,5.8vw,76px)!important;
+    line-height:.86!important;
+    margin:10px 0 10px!important;
+  }
+  .home-collage-title p,.home-collage-long-head p{
+    max-width:320px!important;
+    font-size:11px!important;
+  }
+  .home-collage-reels{
+    display:grid!important;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    gap:clamp(18px,3vw,42px)!important;
+    align-items:start!important;
+    margin-top:24px!important;
+    padding:0 clamp(10px,3vw,42px)!important;
+  }
+  .home-collage-reel-0{transform:rotate(-1.6deg) translateY(10px)!important}
+  .home-collage-reel-1{transform:rotate(1.1deg) translateY(-3px)!important}
+  .home-collage-reel-2{transform:rotate(-.8deg) translateY(16px)!important}
+  .home-collage-reel-frame{
+    height:clamp(185px,23vh,245px)!important;
+    aspect-ratio:9/13!important;
+    padding:4px!important;
+  }
+  .home-collage-reel-tag{font-size:7px!important;padding:6px 8px!important}
+  .home-collage-play{width:28px!important;height:28px!important}
+  .home-collage-reel-caption{padding:10px 2px 0!important}
+  .home-collage-reel-caption h3{font-size:12px!important}
+  .home-collage-long{
+    display:block!important;
+    margin:0!important;
+    padding:54px 0 0!important;
+    border:0!important;
+  }
+  .home-collage-tear{display:block!important;height:22px!important}
+  .home-collage-films{
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:20px!important;
+    max-width:1180px!important;
+  }
+  .home-collage-film,.home-collage-film-0,.home-collage-film-1{
+    transform:rotate(-.45deg)!important;
+  }
+  .home-collage-film-1{transform:rotate(.55deg) translateY(12px)!important}
+  .home-collage-film .longform-card{
+    display:grid!important;
+    grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)!important;
+    height:clamp(145px,18vh,190px)!important;
+    min-height:0!important;
+  }
+  .home-collage-film .longform-thumb{height:100%!important;min-height:0!important;aspect-ratio:auto!important}
+  .home-collage-film .longform-copy{padding:14px!important}
+  .home-collage-film .longform-copy h3{font-size:clamp(13px,1.25vw,17px)!important}
+}
+@media(max-width:700px){
+  /* Keep the dedicated mobile collage; reduce portrait height without changing its identity */
+  .home-collage-section{display:block!important}
+  .home-collage-reel-frame{height:auto!important;aspect-ratio:9/12!important;max-height:230px!important}
+  .home-collage-short{padding-bottom:34px!important}
+  .home-collage-long{padding-top:28px!important}
+  .home-collage-tear{display:block!important;height:15px!important}
+  .home-collage-film .longform-card{min-height:112px!important}
+}
