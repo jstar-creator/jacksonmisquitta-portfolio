@@ -89,16 +89,16 @@ function BrandCollaborationIndex(){
 }
 function CurrentCompanySection(){
   const cover='https://media.licdn.com/dms/image/v2/C511BAQG3eZG0uGB-iA/company-background_10000/company-background_10000/0/1584273802418/reachandteachin_cover?e=2147483647&t=_TJ6FYNDoukY26YsiCLcBxVqZxyW8petm8lH97ytky0&v=beta';
-  return <section className="current-company-section section">
+  return <section className="current-company-section section" aria-label="Current workplace">
     <div className="current-company-card">
-      <div className="current-company-cover" style={{backgroundImage:'url('+cover+')'}}/>
-      <div className="current-company-shade"/>
+      <div className="current-company-art" aria-hidden="true"><img src={cover} alt="" loading="lazy"/></div>
       <div className="current-company-content">
-        <span className="current-company-kicker"><i/> CURRENTLY WORKING AT</span>
-        <div className="current-company-brand"><span className="current-company-symbol">R<span>&amp;</span>T</span><div><h2>Reach <em>&amp;</em> Teach</h2><small>LEARNING SOLUTIONS</small></div></div>
-        <div className="current-company-bottom"><span>SENIOR VIDEO EDITOR</span><a href="https://in.linkedin.com/company/reachandteach" target="_blank" rel="noreferrer">VIEW COMPANY <b>↗</b></a></div>
+        <div className="current-company-kicker"><span/>CURRENTLY WORKING AT</div>
+        <div className="current-company-wordmark"><h2>REACH <em>&amp;</em> TEACH</h2><p>LEARNING SOLUTIONS</p></div>
+        <div className="current-company-divider"/>
+        <div className="current-company-meta"><div><small>MY ROLE</small><strong>Senior Video Editor</strong></div><a href="https://in.linkedin.com/company/reachandteach" target="_blank" rel="noreferrer">COMPANY PROFILE <b>↗</b></a></div>
       </div>
-      <span className="current-company-index">PRESENT / 2026</span>
+      <div className="current-company-side-note"><span>01</span><span>THE CURRENT CHAPTER</span></div>
     </div>
   </section>;
 }
